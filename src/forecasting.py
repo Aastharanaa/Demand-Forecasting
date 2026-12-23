@@ -89,12 +89,15 @@ def train_forecasting_model(df):
     X = df[features]
 
     y = df["Weekly_Sales"]
-    
-    # Reduce data size for deployment
-    if len(X) > 200000:
-        X = X.tail(200000)
-        y = y.tail(200000)
+    if len(X) > 300000:
+        sample = X.sample(
+            300000,
+            random_state=42
+        )
 
+        X = sample
+        y = y.loc[X.index]
+        
     X_train,X_test,y_train,y_test = train_test_split(
         X,
         y,
@@ -104,12 +107,13 @@ def train_forecasting_model(df):
 
 
     model = RandomForestRegressor(
-    n_estimators=50,
-    max_depth=15,
-    min_samples_split=20,
-    random_state=42,
-    n_jobs=-1
-   )
+        n_estimators=80,
+        max_depth=25,
+        min_samples_split=10,
+        min_samples_leaf=2,
+        random_state=42,
+        n_jobs=-1
+    )
 
 
     model.fit(
