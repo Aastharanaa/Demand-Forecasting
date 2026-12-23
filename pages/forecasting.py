@@ -259,11 +259,6 @@ def show():
         "text/csv"
     )
     
-import joblib
-
-
-def load_model():
-
-    return joblib.load(
-        "models/demand_forecast_model.pkl"
-    )
+@st.cache_resource
+def get_model():
+    return load_model()

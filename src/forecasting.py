@@ -5,7 +5,6 @@ from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
-import joblib
 from pathlib import Path
 
 
@@ -144,26 +143,19 @@ def train_forecasting_model(df):
 
 
 
-
 def save_model(model):
 
-    path = Path("models")
 
-    path.mkdir(
-        exist_ok=True
-    )
-
-
-    joblib.dump(
-        model,
-        path/"demand_forecast_model.pkl"
-    )
-
-
-    return "Model saved successfully"
+    return "Model training completed successfully."
 
 def load_model():
 
-    return joblib.load(
-        Path("models") / "demand_forecast_model.pkl"
-    )
+    from src.dashboard_data import get_dashboard_data
+
+    data = get_dashboard_data()
+
+    df = prepare_forecasting_data(data["raw"])
+
+    model, _, _, _, _ = train_forecasting_model(df)
+
+    return model
