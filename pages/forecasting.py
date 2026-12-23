@@ -258,7 +258,3 @@ def show():
         "forecast_results.csv",
         "text/csv"
     )
-    
-@st.cache_resource
-def get_model():
-    return load_model()
