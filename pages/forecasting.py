@@ -262,8 +262,49 @@ def show():
 import joblib
 
 
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.model_selection import train_test_split
+
+
 def load_model():
 
-    return joblib.load(
-        "models/demand_forecast_model.pkl"
+    data = get_dashboard_data()
+
+    df = prepare_forecasting_data(data["raw"])
+
+    features = [
+        "Store",
+        "Dept",
+        "IsHoliday",
+        "Temperature",
+        "Fuel_Price",
+        "CPI",
+        "Unemployment",
+        "Size",
+        "Year",
+        "Month",
+        "Week",
+        "Lag_1",
+        "Lag_4",
+        "Rolling_4"
+    ]
+
+    X = df[features]
+    y = df["Weekly_Sales"]
+
+    X_train, _, y_train, _ = train_test_split(
+        X,
+        y,
+        test_size=0.2,
+        random_state=42
     )
+
+    model = RandomForestRegressor(
+        n_estimators=100,
+        random_state=42,
+        n_jobs=-1
+    )
+
+    model.fit(X_train, y_train)
+
+    return model
