@@ -1,6 +1,6 @@
 import pandas as pd
 import numpy as np
-
+import streamlit as st
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
@@ -89,7 +89,11 @@ def train_forecasting_model(df):
     X = df[features]
 
     y = df["Weekly_Sales"]
-
+    
+    # Reduce data size for deployment
+    if len(X) > 200000:
+        X = X.tail(200000)
+        y = y.tail(200000)
 
     X_train,X_test,y_train,y_test = train_test_split(
         X,
@@ -100,10 +104,12 @@ def train_forecasting_model(df):
 
 
     model = RandomForestRegressor(
-        n_estimators=100,
-        random_state=42,
-        n_jobs=-1
-    )
+    n_estimators=50,
+    max_depth=15,
+    min_samples_split=20,
+    random_state=42,
+    n_jobs=-1
+   )
 
 
     model.fit(
@@ -148,6 +154,7 @@ def save_model(model):
 
     return "Model training completed successfully."
 
+@st.cache_resource
 def load_model():
 
     from src.dashboard_data import get_dashboard_data
