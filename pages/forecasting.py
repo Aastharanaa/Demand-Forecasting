@@ -216,7 +216,11 @@ def show():
 
 
     fig.update_layout(
-        title="Actual vs Predicted Demand",
+        title={
+            "text": "Actual vs Predicted Demand",
+            "x": 0.5,
+            "xanchor": "center"
+        },
         template="plotly_white",
         height=550
     )
@@ -233,6 +237,14 @@ def show():
         x="Error",
         title="Prediction Error Distribution"
     )
+    
+    error_fig.update_layout(
+    title={
+        "text": "Prediction Error Distribution",
+        "x": 0.5,
+        "xanchor": "center"
+    }
+)
 
 
     st.plotly_chart(
