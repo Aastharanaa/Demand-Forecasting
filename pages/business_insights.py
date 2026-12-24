@@ -32,12 +32,13 @@ def show():
     col3.metric("Holiday Weeks", int(df["IsHoliday"].sum()))
     col4.metric("Records", len(df))
 
-    st.markdown("---")
-
     # ====================================
     # STORE PERFORMANCE
     # ====================================
+    st.divider()
 
+    st.subheader("🏪 Store & Department Performance")
+    
     store_sales = (
         df.groupby("Store")["Weekly_Sales"]
         .sum()
@@ -52,7 +53,26 @@ def show():
         title="Total Sales by Store"
     )
 
-    fig.update_layout(template="plotly_white")
+    fig.update_layout(
+        title=dict(
+            text=fig.layout.title.text,
+            x=0.5,
+            xanchor="center",
+            font=dict(
+                family="Poppins",
+                size=28,
+                color="#F8FAFC"
+            )
+        ),
+        template="plotly_white",
+        paper_bgcolor="#161616",
+        plot_bgcolor="#161616",
+        font=dict(
+            family="Poppins",
+            size=13,
+            color="#F8FAFC"
+        )
+        )
 
     st.plotly_chart(fig, use_container_width=True)
 
@@ -74,15 +94,38 @@ def show():
         title="Total Sales by Department"
     )
 
-    fig.update_layout(template="plotly_white")
+    fig.update_layout(
+            title=dict(
+                text=fig.layout.title.text,
+                x=0.5,
+                xanchor="center",
+                font=dict(
+                    family="Poppins",
+                    size=28,
+                    color="#F8FAFC"
+                )
+            ),
+            template="plotly_white",
+            paper_bgcolor="#161616",
+            plot_bgcolor="#161616",
+            font=dict(
+                family="Poppins",
+                size=13,
+                color="#F8FAFC"
+            )
+        )
 
     st.plotly_chart(fig, use_container_width=True)
-
-    left, right = st.columns(2)
-
+    
     # ====================================
     # TEMPERATURE
     # ====================================
+    
+    st.divider()
+
+    st.subheader("🌍 External Business Factors")
+
+    left, right = st.columns(2)
 
     with left:
 
@@ -94,7 +137,26 @@ def show():
             title="Temperature vs Weekly Sales"
         )
 
-        fig.update_layout(template="plotly_white")
+        fig.update_layout(
+            title=dict(
+                text=fig.layout.title.text,
+                x=0.5,
+                xanchor="center",
+                font=dict(
+                    family="Poppins",
+                    size=28,
+                    color="#F8FAFC"
+                )
+            ),
+            template="plotly_white",
+            paper_bgcolor="#161616",
+            plot_bgcolor="#161616",
+            font=dict(
+                family="Poppins",
+                size=13,
+                color="#F8FAFC"
+            )
+        )
 
         st.plotly_chart(fig, use_container_width=True)
 
@@ -112,15 +174,36 @@ def show():
             title="Fuel Price vs Weekly Sales"
         )
 
-        fig.update_layout(template="plotly_white")
+        fig.update_layout(
+        title=dict(
+            text=fig.layout.title.text,
+            x=0.5,
+            xanchor="center",
+            font=dict(
+                family="Poppins",
+                size=28,
+                color="#F8FAFC"
+            )
+        ),
+        template="plotly_white",
+        paper_bgcolor="#161616",
+        plot_bgcolor="#161616",
+        font=dict(
+            family="Poppins",
+            size=13,
+            color="#F8FAFC"
+        )
+    )
 
         st.plotly_chart(fig, use_container_width=True)
-
-    st.markdown("---")
 
     # ====================================
     # HOLIDAY IMPACT
     # ====================================
+    
+    st.divider()
+
+    st.subheader("🎉 Holiday Impact Analysis")
 
     holiday = (
         df.groupby("IsHoliday")["Weekly_Sales"]
@@ -145,7 +228,26 @@ def show():
         title="Average Weekly Sales During Holiday & Non-Holiday Weeks"
     )
 
-    fig.update_layout(template="plotly_white")
+    fig.update_layout(
+            title=dict(
+                text=fig.layout.title.text,
+                x=0.5,
+                xanchor="center",
+                font=dict(
+                    family="Poppins",
+                    size=28,
+                    color="#F8FAFC"
+                )
+            ),
+            template="plotly_white",
+            paper_bgcolor="#161616",
+            plot_bgcolor="#161616",
+            font=dict(
+                family="Poppins",
+                size=13,
+                color="#F8FAFC"
+            )
+        )
 
     st.plotly_chart(fig, use_container_width=True)
 

@@ -103,13 +103,25 @@ def show():
     )
 
     fig.update_layout(
-        title={
-            "text": "Sales Trend",
-            "x": 0.5,
-            "xanchor": "center"
-        },
+        title=dict(
+            text="Weekly Sales Trend",
+            x=0.5,
+            xanchor="center",
+            font=dict(
+                family="Poppins",
+                size=28,
+                color="#F8FAFC"
+            )
+        ),
         template="plotly_white",
-        height=500
+        height=500,
+        paper_bgcolor="#161616",
+        plot_bgcolor="#161616",
+        font=dict(
+            family="Poppins",
+            size=13,
+            color="#F8FAFC"
+        )
     )
 
     st.plotly_chart(
@@ -143,13 +155,25 @@ def show():
     )
 
     fig.update_layout(
-        title={
-            "text": "Monthly Sales",
-            "x": 0.5,
-            "xanchor": "center"
-        },
+        title=dict(
+            text="Monthly Sales",
+            x=0.5,
+            xanchor="center",
+            font=dict(
+                family="Poppins",
+                size=28,
+                color="#F8FAFC"
+            )
+        ),
         template="plotly_white",
-        height=450
+        height=450,
+        paper_bgcolor="#161616",
+        plot_bgcolor="#161616",
+        font=dict(
+            family="Poppins",
+            size=13,
+            color="#F8FAFC"
+        )
     )
 
     st.plotly_chart(
@@ -161,8 +185,14 @@ def show():
     # SALES BY STORE
     # ==============================
 
-    col1, col2 = st.columns(2)
+    
+    st.divider()
 
+    st.subheader("🏪 Store & Department Performance")
+    
+    
+    col1, col2 = st.columns(2)
+     
     with col1:
 
         store_sales = (
@@ -201,14 +231,17 @@ def show():
             use_container_width=True
         )
 
-    st.divider()
 
     # ==============================
     # BUSINESS FACTORS
     # ==============================
+   
+    st.divider()
 
+    st.subheader("🌍 External Business Factors")
+    
     col3, col4 = st.columns(2)
-
+    
     with col3:
 
         st.plotly_chart(
@@ -233,12 +266,15 @@ def show():
             use_container_width=True
         )
 
-    st.divider()
 
     # ==============================
     # HOLIDAY SALES
     # ==============================
+    
+    st.divider()
 
+    st.subheader("🎉 Holiday Impact Analysis")
+        
     holiday = (
         df.groupby("IsHoliday")["Weekly_Sales"]
         .mean()
@@ -261,8 +297,6 @@ def show():
         ),
         use_container_width=True
     )
-
-    st.divider()
 
     st.markdown(
             """

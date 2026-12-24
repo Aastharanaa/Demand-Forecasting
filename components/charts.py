@@ -12,9 +12,9 @@ def style_chart(fig):
 
         height=460,
 
-        paper_bgcolor="#000000",
+        paper_bgcolor="#161616",
 
-        plot_bgcolor="#000000",
+        plot_bgcolor="#161616",
 
         title=dict(
             x=0.5,

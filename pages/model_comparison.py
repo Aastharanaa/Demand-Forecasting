@@ -72,12 +72,16 @@ def show():
     with c7:
         metric_card("Best Overall Model", winner)
 
-    st.markdown("---")
 
     # ======================
     # Comparison Chart
     # ======================
+    
+    
+    st.divider()
 
+    st.subheader("📊 Model Performance Evaluation")
+    
     comparison = pd.DataFrame({
         "Metric": [
             "MAE",
@@ -112,8 +116,25 @@ def show():
     )
 
     fig.update_layout(
+        title=dict(
+            text="Model Performance Comparison",
+            x=0.5,
+            xanchor="center",
+            font=dict(
+                family="Poppins",
+                size=28,
+                color="#F8FAFC"
+            )
+        ),
         template="plotly_white",
-        height=500
+        height=500,
+        paper_bgcolor="#161616",
+        plot_bgcolor="#161616",
+        font=dict(
+            family="Poppins",
+            size=13,
+            color="#F8FAFC"
+        )
     )
 
     st.plotly_chart(
@@ -121,11 +142,13 @@ def show():
         use_container_width=True
     )
 
-    st.markdown("---")
-
     # ======================
     # Best Model Distribution
     # ======================
+    
+    st.divider()
+
+    st.subheader("🏆 Model Selection Analysis")
 
     model_counts = (
         df["Best_Model"]
@@ -145,16 +168,37 @@ def show():
         hole=0.45,
         title="Best Performing Model Distribution"
     )
+    
+    pie.update_layout(
+        title=dict(
+            text="Best Performing Model Distribution",
+            x=0.5,
+            xanchor="center",
+            font=dict(
+                family="Poppins",
+                size=28,
+                color="#F8FAFC"
+            )
+        ),
+        template="plotly_white",
+        paper_bgcolor="#161616",
+        plot_bgcolor="#161616",
+        font=dict(
+            family="Poppins",
+            size=13,
+            color="#F8FAFC"
+        )
+    )
 
     st.plotly_chart(
         pie,
         use_container_width=True
     )
+    
+    st.divider()
 
-    st.markdown("---")
-
-    st.subheader("Model Performance Summary")
-
+    st.subheader("📋 Model Performance Summary")
+  
     st.dataframe(comparison)
 
     st.success(

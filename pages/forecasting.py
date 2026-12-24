@@ -158,7 +158,8 @@ def show():
 
 
     st.divider()
-
+    
+    st.subheader("📈 Demand Forecast Visualization")
 
     store = st.selectbox(
         "Select Store",
@@ -230,8 +231,11 @@ def show():
         fig,
         use_container_width=True
     )
+    
+    st.divider()
 
-
+    st.subheader("🎯 Forecast Error Analysis")
+        
     error_fig = px.histogram(
         filtered,
         x="Error",
@@ -253,10 +257,9 @@ def show():
     )
 
 
-    st.subheader(
-        "Forecast Results"
-    )
+    st.divider()
 
+    st.subheader("📋 Forecast Results")
 
     st.dataframe(
         filtered,
