@@ -1,11 +1,51 @@
 # 📈 Demand Forecasting Dashboard
 
-An AI-powered Demand Forecasting Dashboard that combines traditional time-series forecasting with machine learning to help businesses predict future sales, monitor performance, and make data-driven inventory decisions.
+An end-to-end Machine Learning powered demand forecasting application built using Python, Streamlit, and Random Forest Regression.
+
+## 🚀 Live Demo
+
+🔗 Streamlit App:
+https://demand-forecasting-2zcsftds8hydu7eag5kfhd.streamlit.app/
+
+## 📸 Dashboard Preview
+
+### 🏠 Executive Dashboard
+
+![Executive Dashboard](assets/dashboard_home.png)
+
+### 📈 Demand Forecasting Dashboard
+
+# 📊 Model Performance
+
+### 📈 Actual vs Predicted Demand
+
+Shows the comparison between actual weekly sales and the model's predicted demand.
+
+![Actual vs Predicted](assets/actual_vs_predicted.png)
+
+---
+
+### 📉 Error Distribution
+
+Distribution of forecasting errors to evaluate prediction quality.
+
+![Error Distribution](assets/error_distribution.png)
+
+---
+
+### 🔍 Feature Importance
+
+The Random Forest model identifies the most influential variables affecting demand prediction. Historical sales (lag features) contribute the most, followed by rolling averages and external factors such as temperature and fuel price.
+
+![Feature Importance](assets/feature_importance.png)
+
+![Forecasting Dashboard](assets/forecasting_page.png)
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python)
 ![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-red?logo=streamlit)
 ![Machine Learning](https://img.shields.io/badge/Machine-Learning-green)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
+![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-RandomForest-orange?logo=scikitlearn)
 
 ---
 
@@ -146,6 +186,21 @@ Demand Forecast/
 └── README.md
 ```
 
+# 📂 Dataset
+
+The project uses retail sales data containing:
+
+- Weekly Sales
+- Store Information
+- Department Information
+- Holiday Flags
+- Temperature
+- Fuel Price
+- Consumer Price Index (CPI)
+- Unemployment Rate
+- Promotional Markdown Features
+
+
 ---
 
 # 📊 Dashboard Modules
@@ -250,10 +305,9 @@ B.Tech Computer Science Engineering
 
 Data Analyst | Data Science | Machine Learning
 
-GitHub: https://github.com/Aastharanaa
+GitHub: [Aastharanaa](https://github.com/Aastharanaa)
 
-LinkedIn: https://www.linkedin.com/in/aastha-rana-86bb23272/
-
+LinkedIn: [Aastha Rana](https://www.linkedin.com/in/aastha-rana-86bb23272/)
 ---
 
 ## ⭐ If you found this project useful, consider giving it a star!
