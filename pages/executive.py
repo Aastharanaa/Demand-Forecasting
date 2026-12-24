@@ -103,10 +103,13 @@ def show():
     )
 
     fig.update_layout(
+        title={
+            "text": "Sales Trend",
+            "x": 0.5,
+            "xanchor": "center"
+        },
         template="plotly_white",
-        height=450,
-        xaxis_title="Date",
-        yaxis_title="Weekly Sales"
+        height=500
     )
 
     st.plotly_chart(
@@ -140,6 +143,11 @@ def show():
     )
 
     fig.update_layout(
+        title={
+            "text": "Monthly Sales",
+            "x": 0.5,
+            "xanchor": "center"
+        },
         template="plotly_white",
         height=450
     )

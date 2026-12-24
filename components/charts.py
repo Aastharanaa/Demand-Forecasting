@@ -17,8 +17,8 @@ def style_chart(fig):
         plot_bgcolor="#000000",
 
         title=dict(
-            x=0.02,
-            xanchor="left",
+            x=0.5,
+            xanchor="center",
             font=dict(
                 family="Poppins",
                 size=28,
