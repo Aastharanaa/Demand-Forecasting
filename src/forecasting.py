@@ -4,11 +4,8 @@ import streamlit as st
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
-import pandas as pd
-import numpy as np
 from pathlib import Path
 import matplotlib.pyplot as plt
-from pathlib import Path
 
 
 def prepare_forecasting_data(df_new):
@@ -245,7 +242,7 @@ def save_model(model):
 
     return "Model training completed successfully."
 
-@st.cache_resource
+@st.cache_resource(show_spinner="🤖 Preparing demand forecasting engine...")
 def load_model():
 
     from src.dashboard_data import get_dashboard_data
