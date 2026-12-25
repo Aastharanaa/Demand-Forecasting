@@ -11,7 +11,7 @@ https://demand-forecasting-2zcsftds8hydu7eag5kfhd.streamlit.app/
 
 ### 🏠 Executive Dashboard
 
-![Executive Dashboard](assets/dashboard_home.png)
+![Executive Dashboard](assets/executive_dashboard.png)
 
 ### 📈 Demand Forecasting Dashboard
 
@@ -29,7 +29,7 @@ Shows the comparison between actual weekly sales and the model's predicted deman
 
 Distribution of forecasting errors to evaluate prediction quality.
 
-![Error Distribution](assets/error_distribution.png)
+![Prediction Error Distribution](assets/prediction_error_distribution.png)
 
 ---
 
@@ -39,7 +39,7 @@ The Random Forest model identifies the most influential variables affecting dema
 
 ![Feature Importance](assets/feature_importance.png)
 
-![Forecasting Dashboard](assets/forecasting_page.png)
+![Forecast Analysis](assets/forecast_analysis.png)
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python)
 ![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-red?logo=streamlit)
