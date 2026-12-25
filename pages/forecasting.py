@@ -17,13 +17,12 @@ def load_data():
 
     return get_dashboard_data()
 
+
 @st.cache_resource
 def get_model():
 
-    with st.spinner("📈 Preparing demand forecasting engine..."):
-        model = load_model()
+    return load_model()
 
-    return model
 
 
 def show():

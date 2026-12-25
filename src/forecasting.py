@@ -1,5 +1,6 @@
 import pandas as pd
 import numpy as np
+import joblib
 import streamlit as st
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestRegressor
@@ -130,6 +131,19 @@ def train_forecasting_model(df):
         X_train,
         y_train
     )
+    
+    # ==========================
+    # Save Trained Model
+    # ==========================
+
+    Path("models").mkdir(
+        exist_ok=True
+    )
+
+    joblib.dump(
+        model,
+        "models/random_forest_model.pkl"
+    )
 
 
     predictions = model.predict(
@@ -242,15 +256,15 @@ def save_model(model):
 
     return "Model training completed successfully."
 
-@st.cache_resource(show_spinner="🤖 Preparing demand forecasting engine...")
+@st.cache_resource()
 def load_model():
 
-    from src.dashboard_data import get_dashboard_data
+    model_path = Path(
+        "models/random_forest_model.pkl"
+    )
 
-    data = get_dashboard_data()
-
-    df = prepare_forecasting_data(data["raw"])
-
-    model, _, _, _, _ = train_forecasting_model(df)
+    model = joblib.load(
+        model_path
+    )
 
     return model
