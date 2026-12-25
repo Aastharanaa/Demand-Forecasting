@@ -1,6 +1,7 @@
 import pandas as pd
 import numpy as np
 import joblib
+import requests
 import streamlit as st
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestRegressor
@@ -256,15 +257,28 @@ def save_model(model):
 
     return "Model training completed successfully."
 
-@st.cache_resource()
+MODEL_URL = "https://huggingface.co/Aastharanaa/retail-demand-forecasting-model/resolve/main/random_forest_model.pkl"
+
+
+@st.cache_resource(show_spinner="📈 Loading Forecasting Model...")
 def load_model():
 
-    model_path = Path(
-        "models/random_forest_model.pkl"
-    )
+    model_dir = Path("models")
+    model_dir.mkdir(exist_ok=True)
 
-    model = joblib.load(
-        model_path
-    )
+    model_path = model_dir / "random_forest_model.pkl"
+
+    # Download only if the model doesn't exist locally
+    if not model_path.exists():
+
+        response = requests.get(MODEL_URL, stream=True)
+        response.raise_for_status()
+
+        with open(model_path, "wb") as file:
+            for chunk in response.iter_content(chunk_size=1024 * 1024):
+                if chunk:
+                    file.write(chunk)
+
+    model = joblib.load(model_path)
 
     return model
