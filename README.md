@@ -15,7 +15,7 @@ An AI-powered retail demand forecasting dashboard built using **Python**, **Stre
 Experience the complete interactive dashboard below.
 
 <p align="center">
-  <img src="assets/animation.gif" alt="Demand Forecasting Dashboard Demo" width="100%">
+  <img src="assets/Animation.gif" alt="Demand Forecasting Dashboard Demo" width="100%">
 </p>
 
 ---
