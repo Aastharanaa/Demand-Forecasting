@@ -53,12 +53,6 @@ https://demand-forecasting-2zcsftds8hydu7eag5kfhd.streamlit.app/
 
 ---
 
-## 📸 Dashboard Preview
-
-
-
----
-
 ## 📊 Dashboard Modules
 
 - 🏠 Executive Dashboard
