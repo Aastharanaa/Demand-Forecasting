@@ -69,14 +69,6 @@ https://demand-forecasting-2zcsftds8hydu7eag5kfhd.streamlit.app/
 
 ---
 
-### 🏠 Executive Dashboard
-
-![Executive Dashboard](assets/executive_dashboard.png)
-
-### 📈 Forecast Analysis
-
-![Forecast Analysis](assets/forecast_analysis.png)
-
 ### 📊 Actual vs Predicted Demand
 
 Shows the comparison between actual weekly sales and model predictions.
