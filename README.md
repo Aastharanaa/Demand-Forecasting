@@ -18,8 +18,6 @@ An AI-powered retail demand forecasting dashboard built using **Python**, **Stre
 <img src="https://img.shields.io/badge/Model-HuggingFace-yellow?logo=huggingface">
 
 </p>
----
-
 ## 🎥 Project Demo
 
 Experience the complete interactive dashboard below.
