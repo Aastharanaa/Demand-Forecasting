@@ -2,12 +2,16 @@
 
 An AI-powered retail demand forecasting dashboard built using **Python**, **Streamlit**, **SARIMAX**, and **Random Forest Regression** to forecast weekly sales, compare forecasting models, and generate actionable business insights.
 
-![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python)
-![Streamlit](https://img.shields.io/badge/Streamlit-App-red?logo=streamlit)
-![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-RandomForest-orange?logo=scikitlearn)
-![Machine Learning](https://img.shields.io/badge/Machine-Learning-green)
-![License](https://img.shields.io/badge/License-MIT-yellow)
+<p align="center">
 
+<img src="https://img.shields.io/badge/Python-3.11-blue?logo=python">
+<img src="https://img.shields.io/badge/Streamlit-App-red?logo=streamlit">
+<img src="https://img.shields.io/badge/Scikit--Learn-RandomForest-orange?logo=scikitlearn">
+<img src="https://img.shields.io/badge/Machine-Learning-green">
+<img src="https://img.shields.io/badge/License-MIT-yellow">
+<img src="https://img.shields.io/badge/Model-HuggingFace-yellow?logo=huggingface">
+
+</p>
 ---
 
 ## 🎥 Project Demo
@@ -168,6 +172,12 @@ To improve deployment performance:
 ---
 
 ## 📊 Dataset Overview
+Dataset Statistics:
+
+- 📌 643K+ weekly sales records
+- 🏪 45 stores
+- 🏷️ 81 departments
+- 📅 Historical retail sales data with external factors
 
 | Feature | Description |
 |---------|-------------|
