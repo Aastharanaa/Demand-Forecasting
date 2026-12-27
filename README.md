@@ -1,194 +1,201 @@
 # 📈 Demand Forecasting Dashboard
 
-An end-to-end Machine Learning powered demand forecasting application built using Python, Streamlit, and Random Forest Regression.
+An AI-powered retail demand forecasting dashboard built using **Python**, **Streamlit**, **SARIMAX**, and **Random Forest Regression** to forecast weekly sales, compare forecasting models, and generate actionable business insights.
+
+![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python)
+![Streamlit](https://img.shields.io/badge/Streamlit-App-red?logo=streamlit)
+![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-RandomForest-orange?logo=scikitlearn)
+![Machine Learning](https://img.shields.io/badge/Machine-Learning-green)
+![License](https://img.shields.io/badge/License-MIT-yellow)
+
+---
+
+## 🎥 Project Demo
+
+Experience the complete interactive dashboard below.
+
+<p align="center">
+  <img src="assets/animation.gif" alt="Demand Forecasting Dashboard Demo" width="100%">
+</p>
+
+---
+
 
 ## 🚀 Live Demo
 
-🔗 Streamlit App:
+🔗 **Streamlit App**  
 https://demand-forecasting-2zcsftds8hydu7eag5kfhd.streamlit.app/
 
+---
+
+## ✨ Key Features
+
+- 📊 Interactive Executive Dashboard
+- 🤖 Random Forest & SARIMAX Forecasting
+- 📈 Actual vs Predicted Demand Analysis
+- 📉 Forecast Error Distribution
+- 📊 Business Intelligence & KPI Dashboard
+- 📁 Download Forecast Results as CSV
+- ☁️ Model hosted externally for efficient deployment
+
+---
+
+## 🛠 Tech Stack
+
+| Category | Technologies |
+|----------|--------------|
+| Programming | Python |
+| Dashboard | Streamlit |
+| Machine Learning | Scikit-learn (Random Forest) |
+| Time Series | Statsmodels (SARIMAX) |
+| Data Processing | Pandas, NumPy |
+| Visualization | Plotly, Matplotlib |
+
+---
+
 ## 📸 Dashboard Preview
+
+
+
+---
+
+## 📊 Dashboard Modules
+
+- 🏠 Executive Dashboard
+- 📈 Forecast Analysis
+- ⚖️ Model Comparison
+- 💡 Business Insights
+- 📥 Forecast Export
+
+---
 
 ### 🏠 Executive Dashboard
 
 ![Executive Dashboard](assets/executive_dashboard.png)
 
-### 📈 Demand Forecasting Dashboard
-
-# 📊 Model Performance
-
-### 📈 Actual vs Predicted Demand
-
-Shows the comparison between actual weekly sales and the model's predicted demand.
-
-![Actual vs Predicted](assets/actual_vs_predicted.png)
-
----
-
-### 📉 Error Distribution
-
-Distribution of forecasting errors to evaluate prediction quality.
-
-![Prediction Error Distribution](assets/prediction_error_distribution.png)
-
----
-
-### 🔍 Feature Importance
-
-The Random Forest model identifies the most influential variables affecting demand prediction. Historical sales (lag features) contribute the most, followed by rolling averages and external factors such as temperature and fuel price.
-
-![Feature Importance](assets/feature_importance.png)
+### 📈 Forecast Analysis
 
 ![Forecast Analysis](assets/forecast_analysis.png)
 
-![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python)
-![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-red?logo=streamlit)
-![Machine Learning](https://img.shields.io/badge/Machine-Learning-green)
-![License](https://img.shields.io/badge/License-MIT-yellow)
-![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-RandomForest-orange?logo=scikitlearn)
+### 📊 Actual vs Predicted Demand
+
+Shows the comparison between actual weekly sales and model predictions.
+
+![Actual vs Predicted](assets/actual_vs_predicted.png)
+
+### 📉 Prediction Error Distribution
+
+Visualizes the distribution of prediction errors to evaluate forecasting performance.
+
+![Prediction Error Distribution](assets/prediction_error_distribution.png)
+
+### 🔍 Feature Importance
+
+Highlights the variables contributing most to demand prediction.
+
+![Feature Importance](assets/feature_importance.png)
 
 ---
 
-## 🚀 Overview
+## 📊 Model Evaluation
 
-Accurate demand forecasting is critical for inventory optimization, supply chain planning, and revenue growth.
+The dashboard evaluates two forecasting approaches: a traditional time-series model (**SARIMAX**) and a machine learning model (**Random Forest Regression**).
 
-This project provides an interactive analytics dashboard where users can:
+| Metric | SARIMAX | Random Forest |
+|:-------|---------:|--------------:|
+| **MAE** | **13,705.54** | **2,650.76** ✅ |
+| **RMSE** | **14,933.13** | **5,262.35** ✅ |
+| **MAPE** | **73.39%** | **10.19%** ✅ |
+| **Best Overall Model** | — | 🏆 **Random Forest** |
 
-- 📊 Explore historical sales
+### 📈 Model Insights
+
+- **Random Forest** achieved significantly lower prediction errors than SARIMAX across all evaluation metrics.
+- Feature engineering using historical sales (lag features), rolling averages, and external business variables substantially improved forecasting accuracy.
+- **SARIMAX** effectively captured seasonal trends and served as a strong statistical baseline for comparison.
+- The comparison demonstrates the advantage of machine learning models for complex retail demand forecasting tasks.
+
+### 💼 Business Impact
+
+Improved forecasting accuracy helps businesses:
+
+- 📦 Optimize inventory planning
+- 📉 Reduce stock shortages and overstock
+- 💰 Minimize inventory holding costs
+- 📊 Improve demand visibility
+- 🎯 Support data-driven business decisions
+
+---
+
+## 📖 Overview
+
+Accurate demand forecasting is essential for inventory optimization, supply chain planning, and revenue growth.
+
+This dashboard enables users to:
+
+- 📊 Explore historical retail sales
 - 📈 Compare forecasting models
-- 🤖 Generate future sales predictions
+- 🤖 Generate demand predictions
 - 📉 Evaluate forecasting accuracy
-- 💡 Gain actionable business insights
-
-The dashboard is designed to simulate a real-world retail demand forecasting solution.
+- 💡 Support business decision-making
 
 ---
 
-# ✨ Features
+## 🏗️ System Architecture
 
-### 📊 Interactive Dashboard
+```mermaid
+flowchart TD
 
-- Executive KPI Cards
-- Sales Overview
-- Historical Trends
-- Forecast Visualization
-- Store-wise Analysis
-- Department-wise Analysis
+A[Retail Sales Dataset] --> B[Data Cleaning & Preprocessing]
 
----
+B --> C[Feature Engineering]
 
-### 🤖 Forecasting Models
+C --> D1[SARIMAX Forecasting]
+C --> D2[Random Forest Regression]
 
-- SARIMAX Time Series Forecasting
-- Random Forest Regression
-- Forecast Comparison
-- Model Performance Evaluation
+D1 --> E[Forecast Evaluation]
+D2 --> E
 
----
+E --> F[Model Comparison]
 
-### 📈 Business Analytics
+F --> G[Interactive Streamlit Dashboard]
 
-- Weekly Sales Trends
-- Seasonal Pattern Analysis
-- Holiday Impact
-- Fuel Price Analysis
-- CPI & Unemployment Analysis
-- Markdown Effectiveness
-
----
-
-### 📉 Performance Metrics
-
-- Actual vs Forecast
-- Forecast Error
-- Absolute Error
-- Percentage Error
-- Best Performing Model Selection
-
----
-
-# 🧠 Machine Learning Workflow
-
-```
-Raw Retail Data
-        │
-        ▼
-Data Cleaning
-        │
-        ▼
-Feature Engineering
-        │
-        ▼
-Train-Test Split
-        │
-        ├───────────────┐
-        ▼               ▼
-   SARIMAX        Random Forest
-        │               │
-        └──────┬────────┘
-               ▼
-     Forecast Comparison
-               ▼
- Interactive Dashboard
+G --> H1[Executive Dashboard]
+G --> H2[Forecast Analysis]
+G --> H3[Business Insights]
+G --> H4[Model Performance]
 ```
 
----
-
-# 🛠 Tech Stack
-
-### Programming
-
-- Python
-
-### Data Processing
-
-- Pandas
-- NumPy
-
-### Machine Learning
-
-- Scikit-learn
-- Random Forest Regressor
-
-### Time Series
-
-- Statsmodels (SARIMAX)
-
-### Visualization
-
-- Plotly
-- Matplotlib
-
-### Dashboard
-
-- Streamlit
+The application follows a complete end-to-end machine learning workflow, beginning with retail sales preprocessing and feature engineering, followed by forecasting using SARIMAX and Random Forest models. Both models are evaluated and compared before the results are presented through an interactive Streamlit dashboard.
 
 ---
 
-# 📂 Project Structure
+## ☁️ Deployment Optimization
 
-```
-Demand Forecast/
-│
-├── app.py
-├── assets/
-├── components/
-├── data/
-├── images/
-├── models/
-├── notebooks/
-├── pages/
-├── reports/
-├── src/
-├── utils/
-├── requirements.txt
-└── README.md
-```
+To improve deployment performance:
 
-# 📂 Dataset
+- 🤗 Model hosted on Hugging Face Hub
+- ⚡ Automatic model download during startup
+- 🧠 Streamlit resource caching enabled
+- 🚀 Reduced startup time by avoiding model retraining
 
-The project uses retail sales data containing:
+---
+
+## 📊 Dataset Overview
+
+| Feature | Description |
+|---------|-------------|
+| Weekly Sales | Target variable for forecasting |
+| Store | Store identifier |
+| Department | Product category information |
+| Holiday Flags | Holiday impact analysis |
+| Temperature | Weather influence |
+| Fuel Price | External economic factor |
+| CPI | Consumer Price Index |
+| Unemployment | Economic indicator |
+| Markdown Features | Promotional impact |
+
+The retail dataset contains:
 
 - Weekly Sales
 - Store Information
@@ -198,96 +205,52 @@ The project uses retail sales data containing:
 - Fuel Price
 - Consumer Price Index (CPI)
 - Unemployment Rate
-- Promotional Markdown Features
-
-
----
-
-# 📊 Dashboard Modules
-
-- Executive Dashboard
-- Demand Forecasting
-- Sales Analysis
-- Forecast Comparison
-- KPI Monitoring
-- Model Evaluation
+- Markdown Features
 
 ---
 
-# 📌 Key Forecasting Features
+## 📁 Project Structure
 
-✔ Time Series Forecasting
-
-✔ Machine Learning Forecasting
-
-✔ Interactive Visualizations
-
-✔ Business KPI Dashboard
-
-✔ Historical Sales Analysis
-
-✔ Model Performance Comparison
-
-✔ CSV Export Support
-
----
-
-# 📈 Forecast Evaluation
-
-The dashboard evaluates multiple forecasting models using:
-
-- Mean Absolute Error (MAE)
-- Forecast Error
-- Absolute Error
-- Percentage Error
-- Best Model Selection
+```text
+Demand-Forecasting/
+│
+├── app.py
+├── assets/
+├── components/
+├── data/
+├── pages/
+├── src/
+├── utils/
+├── requirements.txt
+└── README.md
+```
 
 ---
 
-# 📸 Dashboard Preview
-
-
-# ⚙ Installation
-
-Clone the repository
+## ⚙️ Installation
 
 ```bash
 git clone https://github.com/Aastharanaa/Demand-Forecasting.git
-```
-
-Move into the project
-
-```bash
 cd Demand-Forecasting
-```
-
-Install dependencies
-
-```bash
 pip install -r requirements.txt
-```
-
-Run the dashboard
-
-```bash
 streamlit run app.py
 ```
 
 ---
 
-# 🎯 Project Goals
+## 🎯 Project Goals
 
 - Improve demand prediction accuracy
 - Compare forecasting techniques
 - Support inventory planning
-- Enable business decision making
-- Provide an interactive analytics experience
+- Enable data-driven business decisions
+- Deliver an interactive analytics dashboard
 
 ---
 
-# 🔮 Future Improvements
+## 🔮 Future Improvements
 
-- Deep Learning (LSTM)
+- LSTM-based Forecasting
 - XGBoost Forecasting
 - Prophet Integration
 - Multi-store Forecasting
@@ -297,17 +260,17 @@ streamlit run app.py
 
 ---
 
-# 👩‍💻 Author
+## 👩‍💻 Author
 
 **Aastha Rana**
 
 B.Tech Computer Science Engineering
 
-Data Analyst | Data Science | Machine Learning
+**Aspiring Data Analyst | Data Scientist | Machine Learning Engineer**
 
-GitHub: [Aastharanaa](https://github.com/Aastharanaa)
+- GitHub: https://github.com/Aastharanaa
+- LinkedIn: https://www.linkedin.com/in/aastha-rana-86bb23272/
 
-LinkedIn: [Aastha Rana](https://www.linkedin.com/in/aastha-rana-86bb23272/)
 ---
 
-## ⭐ If you found this project useful, consider giving it a star!
+⭐ If you found this project useful, consider giving it a star!
