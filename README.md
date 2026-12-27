@@ -6,8 +6,6 @@
 
 # 📈 Demand Forecasting Dashboard
 
-# 📈 Demand Forecasting Dashboard
-
 An AI-powered retail demand forecasting dashboard built using **Python**, **Streamlit**, **SARIMAX**, and **Random Forest Regression** to forecast weekly sales, compare forecasting models, and generate actionable business insights.
 
 <p align="center">
