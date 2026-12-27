@@ -98,6 +98,16 @@ The dashboard evaluates two forecasting approaches: a traditional time-series mo
 | **MAPE** | **73.39%** | **10.19%** ✅ |
 | **Best Overall Model** | — | 🏆 **Random Forest** |
 
+## 🏆 Results Summary
+
+| Area | Result |
+|------|--------|
+| Best Model | Random Forest Regression |
+| MAE Improvement | ~80% lower error compared to SARIMAX |
+| MAPE Improvement | Reduced from 73.39% to 10.19% |
+| Deployment | Streamlit Cloud |
+| Dashboard | Interactive Business Analytics Platform |
+
 ### 📈 Model Insights
 
 - **Random Forest** achieved significantly lower prediction errors than SARIMAX across all evaluation metrics.
@@ -171,6 +181,16 @@ To improve deployment performance:
 
 ---
 
+## 🤗 Model Repository
+
+The trained forecasting model is hosted on Hugging Face Hub for efficient deployment.
+
+🔗 Model: (https://huggingface.co/Aastharanaa/retail-demand-forecasting-model)
+
+The Streamlit application automatically downloads the trained model during startup, avoiding model retraining and improving deployment speed.
+
+---
+
 ## 📊 Dataset Overview
 Dataset Statistics:
 
@@ -202,6 +222,21 @@ The retail dataset contains:
 - Consumer Price Index (CPI)
 - Unemployment Rate
 - Markdown Features
+
+---
+
+### Dataset Source
+
+The project uses the Walmart Store Sales Forecasting dataset containing historical weekly sales data along with store information and external economic factors.
+
+Dataset includes:
+
+- Weekly sales history
+- Store and department information
+- Holiday effects
+- Weather conditions
+- Economic indicators
+- Promotional markdown data
 
 ---
 
